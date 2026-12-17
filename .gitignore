@@ -1,1 +1,3 @@
 .DS_Store
+# Editor settings live in the workspace file outside the repo; never commit them
+.vscode/
