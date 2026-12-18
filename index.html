@@ -23,11 +23,17 @@
   <meta name="twitter:title" content="Thomas Colgrove">
   <meta name="twitter:image" content="https://thomascolgrove.com/thomas-colgrove.jpg">
 
-  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest?v=3">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+
+  <link rel="preload" href="/fonts/literata-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/public-sans-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -69,86 +75,79 @@
   </script>
 
   <style>
-    :root {
-      --white: #FFFFFF; --g50: #F7F7F7; --g100: #EDEDED; --g200: #DEDEDE; --g400: #9A9A9A;
-      --g500: #6B6B6B; --g700: #2E2E2E; --g800: #1C1C1C; --g900: #111111;
-      --sapphire-200: #BFD5FF; --sapphire-300: #7FA7F5; --sapphire-600: #0F52BA; --sapphire-700: #0B3F8F;
-      --amethyst-300: #B893EA; --amethyst-600: #7032AC;
-      --circuit-300: #6AC9CE; --circuit-600: #076B6F;
-      --bronze-300: #DDAE77; --bronze-600: #825205;
-      --garnet-300: #FE9595; --garnet-600: #A82133;
+    /* Brand guidelines v1.0 (2026.12.12). Colors, fonts and sizes come from brand.css (brand kit tokens). */
+    @font-face { font-family: "Literata"; src: url("/fonts/literata-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Public Sans"; src: url("/fonts/public-sans-regular-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Public Sans"; src: url("/fonts/public-sans-semibold-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
-      --bg: var(--white); --surface: var(--g50); --border: var(--g200);
-      --muted: var(--g500); --text: var(--g700); --heading: var(--g800);
-      --accent: var(--sapphire-600); --accent-hover: var(--sapphire-700);
-      --public: var(--sapphire-600); --ai: var(--amethyst-600); --tech: var(--circuit-600);
-      --philosophy: var(--bronze-600); --martial: var(--garnet-600);
-
-      --serif: "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: var(--g900); --surface: var(--g800); --border: var(--g700);
-        --muted: var(--g400); --text: var(--g200); --heading: var(--white);
-        --accent: var(--sapphire-300); --accent-hover: var(--sapphire-200);
-        --public: var(--sapphire-300); --ai: var(--amethyst-300); --tech: var(--circuit-300);
-        --philosophy: var(--bronze-300); --martial: var(--garnet-300);
-      }
-    }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { color: var(--accent-hover); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    body { margin: 0; background: var(--color-bg-page); color: var(--color-text-body); font: var(--font-weight-regular) var(--font-size-body)/1.6 var(--font-family-body); }
+    a { color: var(--color-action); text-underline-offset: 3px; }
+    a:hover { color: var(--color-action-hover); }
+    :focus-visible { outline: 2px solid var(--color-action); outline-offset: 3px; border-radius: 4px; }
+    h1, h2 { font-family: var(--font-family-heading); font-weight: var(--font-weight-semibold); color: var(--color-text-heading); line-height: 1.2; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    header { padding: 28px 0; }
-    .brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--heading); text-decoration: none; }
+    /* Header: logo with the name in Literata semibold, clear space = height of the T */
+    header { padding: 24px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; color: var(--color-logo); text-decoration: none; }
+    .brand:hover { color: var(--color-logo); }
+    .brand svg { width: 52px; height: auto; display: block; }
+    .brand span { font-family: var(--font-family-heading); font-weight: var(--font-weight-semibold); font-size: 1.25rem; color: var(--color-text-heading); }
 
-    .hero { padding: 64px 0 24px; }
+    .hero { padding: 56px 0 24px; }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: center; }
-    h1 { font-family: var(--serif); font-weight: 600; color: var(--heading); font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
-
-    .photo { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--surface); border: 1px solid var(--border); justify-self: end; }
+    h1 { font-size: var(--font-size-display); margin: 0; letter-spacing: -0.005em; }
+    .photo { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--color-bg-surface); justify-self: end; }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* Topic tiles: family 100 tint, 600 icon, 700 label (800, 300 and 200 on dark) */
     section.topics { padding: 72px 0 0; }
-    h2 { font-family: var(--serif); font-weight: 600; color: var(--heading); font-size: 1.6rem; margin: 0 0 24px; }
-    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-    .card { --c: var(--accent); background: var(--surface); border-radius: 12px; border-top: 4px solid var(--c); padding: 20px 20px 22px; }
-    .card h3 { color: var(--c); font-size: 1.02rem; font-weight: 600; margin: 0 0 8px; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
-    .c-public { --c: var(--public); } .c-ai { --c: var(--ai); } .c-tech { --c: var(--tech); }
-    .c-philosophy { --c: var(--philosophy); } .c-martial { --c: var(--martial); }
+    h2 { font-size: var(--font-size-h2); margin: 0 0 24px; }
+    .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .tile { background: var(--tint); padding: 22px 20px 24px; }
+    .tile .icon { color: var(--ink); display: block; margin-bottom: 14px; }
+    .tile h3 { font-family: var(--font-family-heading); font-weight: var(--font-weight-semibold); color: var(--on-tint); font-size: 1.2rem; line-height: 1.2; margin: 0 0 8px; }
+    .tile p { margin: 0; font-size: var(--font-size-small); line-height: 1.55; color: var(--color-text-body); }
+    .t-public-sector { --tint: var(--color-topic-public-sector-tint); --ink: var(--color-topic-public-sector); --on-tint: var(--color-topic-public-sector-on-tint); }
+    .t-ai { --tint: var(--color-topic-ai-tint); --ink: var(--color-topic-ai); --on-tint: var(--color-topic-ai-on-tint); }
+    .t-technology { --tint: var(--color-topic-technology-tint); --ink: var(--color-topic-technology); --on-tint: var(--color-topic-technology-on-tint); }
+    .t-philosophy { --tint: var(--color-topic-philosophy-tint); --ink: var(--color-topic-philosophy); --on-tint: var(--color-topic-philosophy-on-tint); }
+    .t-martial-arts { --tint: var(--color-topic-martial-arts-tint); --ink: var(--color-topic-martial-arts); --on-tint: var(--color-topic-martial-arts-on-tint); }
 
-    footer { margin-top: 88px; border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 0.9rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    footer a { color: var(--muted); }
+    /* Footer: monogram, the small-space version of the logo */
+    footer { margin-top: 88px; border-top: 1px solid var(--color-border); padding: 24px 0 40px; color: var(--color-text-muted); font-size: var(--font-size-small); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer .mark { display: inline-flex; align-items: center; gap: 10px; }
+    footer .mark svg { width: 24px; height: 24px; color: var(--color-logo); }
+    footer a { color: var(--color-text-muted); }
 
-    @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 960px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 760px) {
-      .hero { padding: 32px 0 16px; }
+      .hero { padding: 24px 0 16px; }
       .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
       .photo { width: 132px; height: 132px; justify-self: start; order: -1; }
+      h1 { font-size: var(--font-size-h1); }
+      h2 { font-size: var(--font-size-h3); }
     }
-    @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <a class="brand" href="/" rel="home">Thomas Colgrove</a>
+      <a class="brand" href="/" rel="home" aria-label="Thomas Colgrove, home">
+        <svg viewBox="0 0 104 100" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M33.4 14.5 L36.7 12.0 L40.2 9.8 L44.1 8.0 L48.3 7.1 L52.6 7.0 L56.8 7.3 L61.0 8.1 L65.1 9.4 L69.0 11.2 L72.7 13.4 L76.1 16.0 L79.1 18.9 L81.8 22.2 L84.1 25.7 L85.9 29.4 L87.4 33.2 L88.4 37.2 L89.0 41.1 L89.2 45.1 L89.1 49.0 L88.6 52.9 L87.8 56.6 L86.6 60.2 L85.2 63.7 L83.5 67.1 L81.6 70.2 L79.4 73.2 L77.0 76.1 L74.3 78.7 L71.5 81.1 L68.4 83.2 L65.1 85.1 L61.6 86.6 L58.0 87.9 L54.2 88.8 L50.4 89.3 L46.5 89.4 L42.6 89.0 L38.7 88.3 L34.9 87.1 L31.3 85.5 L27.9 83.5 L24.7 81.0 L21.8 78.3 L19.3 75.3 L17.2 72.0 L15.4 68.5 L14.1 64.8 L13.2 61.1 L12.7 57.3 L12.6 53.5 L12.9 49.8 L13.5 46.2 L14.5 42.7 L15.8 39.3 L17.4 36.2 L18.5 36.6 L17.3 39.8 L16.3 43.1 L15.6 46.4 L15.2 49.8 L15.1 53.3 L15.4 56.8 L16.0 60.2 L17.1 63.6 L18.4 66.9 L20.2 70.0 L22.2 72.8 L24.6 75.5 L27.3 77.8 L30.3 79.8 L33.4 81.4 L36.7 82.7 L40.1 83.6 L43.5 84.0 L47.0 84.1 L50.3 83.8 L53.6 83.1 L56.8 82.2 L59.8 80.9 L62.6 79.4 L65.3 77.6 L67.7 75.7 L70.0 73.5 L72.0 71.3 L73.8 68.8 L75.5 66.3 L76.9 63.7 L78.1 61.0 L79.2 58.1 L80.0 55.2 L80.5 52.3 L80.8 49.2 L80.9 46.2 L80.6 43.0 L80.1 40.0 L79.2 36.9 L78.0 33.9 L76.5 31.1 L74.7 28.4 L72.6 25.9 L70.1 23.7 L67.5 21.8 L64.6 20.2 L61.5 19.0 L58.4 18.2 L55.2 17.7 L51.9 17.7 L48.7 18.0 L45.6 18.4 L42.4 18.7 L39.2 19.3 L36.1 20.2Z"/><path transform="translate(31.216 59.388) scale(0.02652)" d="M190.50047133862972 0.0V-51.58180168271065L262.0918112695217 -60.49232815206051Q281.9470101892948 -62.811746805906296 288.7880521416664 -74.89977316558361Q295.629094094038 -86.98779952526093 295.629094094038 -111.36094515025616V-646.7106908112764H249.91971381008625Q216.91808918118477 -646.7106908112764 193.82323936372995 -639.5980287492275Q170.72838954627514 -632.4853666871786 153.5768597498536 -614.7085140421987Q136.42532995343208 -596.9316613972187 122.70663980394602 -565.703297175467Q108.98794965445995 -534.4749329537153 93.88191555440426 -485.8539845943451L29.57947652041912 -499.7001816481352L63.31843316555023 -706.71630859375H668.1694656610489L700.2755704522133 -499.467354208231L635.5059466511011 -485.8539845943451Q621.1670851111412 -534.4749329537153 607.2984010651708 -565.8197108954191Q593.4297170192003 -597.1644888371229 576.6281933262944 -614.9413414821029Q559.8266696333885 -632.7181941270828 537.0430055558681 -639.7144424691796Q514.2593414783478 -646.7106908112764 482.4994947761297 -646.7106908112764H435.3602735847235V-108.29225490987301Q435.3602735847235 -84.82955303788185 441.79758082330227 -74.01542194187641Q448.23488806188107 -63.20129084587097 470.03187711536884 -60.49232815206051L540.4888963401318 -51.58180168271065V0.0ZM1116.3253727704287 14.0Q1011.774727255106 14.0 935.2202887237072 -30.47467241436243Q858.6658501923084 -74.94934482872486 817.2173510193825 -157.37919776141644Q775.7688518464565 -239.809050694108 775.7688518464565 -354.14773477613926Q775.7688518464565 -435.5775483548641 799.4538947716355 -502.98947462439537Q823.1389376968145 -570.4014008939266 866.8403577208519 -619.0551247671247Q910.5417777448893 -667.7088486403227 971.2581060156226 -694.2125786170363Q1031.974434286356 -720.71630859375 1105.9698446244001 -720.71630859375Q1160.562356248498 -720.71630859375 1202.4303086921573 -703.754366017878Q1244.2982611358166 -686.7924234420061 1274.9206326156855 -658.610251173377L1286.0220770537853 -722.1163330078125H1335.4025044441223L1374.4383184164762 -482.6195758879185L1315.4640470147133 -470.33754044771194Q1294.2416879236698 -533.764385715127 1265.524507984519 -573.6920228898525Q1236.8073280453682 -613.619660064578 1199.3497719839215 -632.9032687544823Q1161.8922159224749 -652.1868774443865 1113.5890069305897 -652.1868774443865Q1049.6798095703125 -652.1868774443865 1007.5034790039062 -618.4622038453817Q965.3271484375 -584.737530246377 944.4650770500302 -520.2053081467748Q923.6030056625605 -455.67308604717255 923.6030056625605 -363.09968170523643Q923.6030056625605 -291.9685187935829 939.7119927704334 -236.95132537186146Q955.8209798783064 -181.93413195014 985.2703186944127 -144.18027871847153Q1014.719657510519 -106.42642548680305 1054.9295268952847 -87.0576470643282Q1095.1393962800503 -67.68886864185333 1142.7978652268648 -67.68886864185333Q1186.332237675786 -67.68886864185333 1222.8800005093217 -80.0216913446784Q1259.4277633428574 -92.35451404750347 1289.7486902028322 -116.12099472433329Q1320.069617062807 -139.8874754011631 1343.6533163040876 -173.24141900241375L1387.259245276451 -130.45230093598366Q1368.6606775075197 -101.08197094500065 1341.8046586215496 -74.99537371844053Q1314.9486397355795 -48.90877649188042 1280.6374600082636 -28.739406757056713Q1246.3262802809477 -8.57003702223301 1205.0308958142996 2.7149814888834953Q1163.7355113476515 14.0 1116.3253727704287 14.0Z"/><circle cx="94" cy="84" r="7.5"/></g></svg>
+        <span>Thomas Colgrove</span>
+      </a>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap">
-        <div>
-          <h1>Coming soon</h1>
-        </div>
+        <h1>Coming soon</h1>
         <div class="photo">
           <img src="thomas-colgrove-440.jpg" alt="Thomas Colgrove" width="220" height="220" fetchpriority="high">
         </div>
@@ -158,12 +157,13 @@
     <section class="topics" aria-labelledby="topics-title">
       <div class="wrap">
         <h2 id="topics-title">Areas of interest</h2>
-        <ul class="cards">
-          <li class="card c-public"><h3>Public sector</h3><p>Helping government launch and run grants programs that serve people well.</p></li>
-          <li class="card c-ai"><h3>AI</h3><p>Using AI to deliver faster and take on more, at work and in life.</p></li>
-          <li class="card c-tech"><h3>Technology</h3><p>Systems, integrations and automation that make work run smoothly.</p></li>
-          <li class="card c-philosophy"><h3>Philosophy</h3><p>Ideas worth living by, and how they hold up in real life.</p></li>
-          <li class="card c-martial"><h3>Martial arts</h3><p>Discipline, practice and the lessons the mat teaches.</p></li>
+        <!-- Topic icons: Tabler Icons 3.19.0 (MIT License, Copyright (c) 2020-2024 Paweł Kuna), plus the custom gi icon. -->
+        <ul class="tiles">
+          <li class="tile t-public-sector"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg><h3>Public sector</h3><p>Helping government launch and run grants programs that serve people well.</p></li>
+          <li class="tile t-ai"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8" /><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8" /><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5" /><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0" /><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5" /><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10" /></svg><h3>AI</h3><p>Using AI to deliver faster and take on more, at work and in life.</p></li>
+          <li class="tile t-technology"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z" /><path d="M9 9h6v6h-6z" /><path d="M3 10h2" /><path d="M3 14h2" /><path d="M10 3v2" /><path d="M14 3v2" /><path d="M21 10h-2" /><path d="M21 14h-2" /><path d="M14 21v-2" /><path d="M10 21v-2" /></svg><h3>Technology</h3><p>Systems, integrations and automation that make work run smoothly.</p></li>
+          <li class="tile t-philosophy"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M5 8h4" /><path d="M9 16h4" /><path d="M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z" /><path d="M14 9l4 -1" /><path d="M16 16l3.923 -.98" /></svg><h3>Philosophy</h3><p>Ideas worth living by, and how they hold up in real life.</p></li>
+          <li class="tile t-martial-arts"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 3l-4.5 2l-2 5.5l3 1l1 -2.5l-0.5 12h13l-0.5 -12l1 2.5l3 -1l-2 -5.5l-4.5 -2"/><path d="M8.5 3l3.5 6l3.5 -6"/><path d="M12 9l3 5"/><path d="M5.8 14h12.4"/><path d="M11 14l-2 5"/><path d="M13 14l2 5"/></svg><h3>Martial arts</h3><p>Discipline, practice and the lessons the mat teaches.</p></li>
         </ul>
       </div>
     </section>
@@ -171,7 +171,7 @@
 
   <footer>
     <div class="wrap">
-      <span>&copy; 2026 Thomas Colgrove</span>
+      <span class="mark"><svg viewBox="6 3 90 90" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M33.4 14.5 L36.7 12.0 L40.2 9.8 L44.1 8.0 L48.3 7.1 L52.6 7.0 L56.8 7.3 L61.0 8.1 L65.1 9.4 L69.0 11.2 L72.7 13.4 L76.1 16.0 L79.1 18.9 L81.8 22.2 L84.1 25.7 L85.9 29.4 L87.4 33.2 L88.4 37.2 L89.0 41.1 L89.2 45.1 L89.1 49.0 L88.6 52.9 L87.8 56.6 L86.6 60.2 L85.2 63.7 L83.5 67.1 L81.6 70.2 L79.4 73.2 L77.0 76.1 L74.3 78.7 L71.5 81.1 L68.4 83.2 L65.1 85.1 L61.6 86.6 L58.0 87.9 L54.2 88.8 L50.4 89.3 L46.5 89.4 L42.6 89.0 L38.7 88.3 L34.9 87.1 L31.3 85.5 L27.9 83.5 L24.7 81.0 L21.8 78.3 L19.3 75.3 L17.2 72.0 L15.4 68.5 L14.1 64.8 L13.2 61.1 L12.7 57.3 L12.6 53.5 L12.9 49.8 L13.5 46.2 L14.5 42.7 L15.8 39.3 L17.4 36.2 L18.5 36.6 L17.3 39.8 L16.3 43.1 L15.6 46.4 L15.2 49.8 L15.1 53.3 L15.4 56.8 L16.0 60.2 L17.1 63.6 L18.4 66.9 L20.2 70.0 L22.2 72.8 L24.6 75.5 L27.3 77.8 L30.3 79.8 L33.4 81.4 L36.7 82.7 L40.1 83.6 L43.5 84.0 L47.0 84.1 L50.3 83.8 L53.6 83.1 L56.8 82.2 L59.8 80.9 L62.6 79.4 L65.3 77.6 L67.7 75.7 L70.0 73.5 L72.0 71.3 L73.8 68.8 L75.5 66.3 L76.9 63.7 L78.1 61.0 L79.2 58.1 L80.0 55.2 L80.5 52.3 L80.8 49.2 L80.9 46.2 L80.6 43.0 L80.1 40.0 L79.2 36.9 L78.0 33.9 L76.5 31.1 L74.7 28.4 L72.6 25.9 L70.1 23.7 L67.5 21.8 L64.6 20.2 L61.5 19.0 L58.4 18.2 L55.2 17.7 L51.9 17.7 L48.7 18.0 L45.6 18.4 L42.4 18.7 L39.2 19.3 L36.1 20.2Z"/><path transform="translate(31.216 59.388) scale(0.02652)" d="M190.50047133862972 0.0V-51.58180168271065L262.0918112695217 -60.49232815206051Q281.9470101892948 -62.811746805906296 288.7880521416664 -74.89977316558361Q295.629094094038 -86.98779952526093 295.629094094038 -111.36094515025616V-646.7106908112764H249.91971381008625Q216.91808918118477 -646.7106908112764 193.82323936372995 -639.5980287492275Q170.72838954627514 -632.4853666871786 153.5768597498536 -614.7085140421987Q136.42532995343208 -596.9316613972187 122.70663980394602 -565.703297175467Q108.98794965445995 -534.4749329537153 93.88191555440426 -485.8539845943451L29.57947652041912 -499.7001816481352L63.31843316555023 -706.71630859375H668.1694656610489L700.2755704522133 -499.467354208231L635.5059466511011 -485.8539845943451Q621.1670851111412 -534.4749329537153 607.2984010651708 -565.8197108954191Q593.4297170192003 -597.1644888371229 576.6281933262944 -614.9413414821029Q559.8266696333885 -632.7181941270828 537.0430055558681 -639.7144424691796Q514.2593414783478 -646.7106908112764 482.4994947761297 -646.7106908112764H435.3602735847235V-108.29225490987301Q435.3602735847235 -84.82955303788185 441.79758082330227 -74.01542194187641Q448.23488806188107 -63.20129084587097 470.03187711536884 -60.49232815206051L540.4888963401318 -51.58180168271065V0.0ZM1116.3253727704287 14.0Q1011.774727255106 14.0 935.2202887237072 -30.47467241436243Q858.6658501923084 -74.94934482872486 817.2173510193825 -157.37919776141644Q775.7688518464565 -239.809050694108 775.7688518464565 -354.14773477613926Q775.7688518464565 -435.5775483548641 799.4538947716355 -502.98947462439537Q823.1389376968145 -570.4014008939266 866.8403577208519 -619.0551247671247Q910.5417777448893 -667.7088486403227 971.2581060156226 -694.2125786170363Q1031.974434286356 -720.71630859375 1105.9698446244001 -720.71630859375Q1160.562356248498 -720.71630859375 1202.4303086921573 -703.754366017878Q1244.2982611358166 -686.7924234420061 1274.9206326156855 -658.610251173377L1286.0220770537853 -722.1163330078125H1335.4025044441223L1374.4383184164762 -482.6195758879185L1315.4640470147133 -470.33754044771194Q1294.2416879236698 -533.764385715127 1265.524507984519 -573.6920228898525Q1236.8073280453682 -613.619660064578 1199.3497719839215 -632.9032687544823Q1161.8922159224749 -652.1868774443865 1113.5890069305897 -652.1868774443865Q1049.6798095703125 -652.1868774443865 1007.5034790039062 -618.4622038453817Q965.3271484375 -584.737530246377 944.4650770500302 -520.2053081467748Q923.6030056625605 -455.67308604717255 923.6030056625605 -363.09968170523643Q923.6030056625605 -291.9685187935829 939.7119927704334 -236.95132537186146Q955.8209798783064 -181.93413195014 985.2703186944127 -144.18027871847153Q1014.719657510519 -106.42642548680305 1054.9295268952847 -87.0576470643282Q1095.1393962800503 -67.68886864185333 1142.7978652268648 -67.68886864185333Q1186.332237675786 -67.68886864185333 1222.8800005093217 -80.0216913446784Q1259.4277633428574 -92.35451404750347 1289.7486902028322 -116.12099472433329Q1320.069617062807 -139.8874754011631 1343.6533163040876 -173.24141900241375L1387.259245276451 -130.45230093598366Q1368.6606775075197 -101.08197094500065 1341.8046586215496 -74.99537371844053Q1314.9486397355795 -48.90877649188042 1280.6374600082636 -28.739406757056713Q1246.3262802809477 -8.57003702223301 1205.0308958142996 2.7149814888834953Q1163.7355113476515 14.0 1116.3253727704287 14.0Z"/></g></svg>&copy; 2026 Thomas Colgrove</span>
       <span><a href="https://www.linkedin.com/in/thomascolgrove" rel="me">LinkedIn</a></span>
     </div>
   </footer>
